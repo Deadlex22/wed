@@ -250,20 +250,37 @@
     pointer-events: none;
   }
 
-  .countdown-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    color: var(--gold-light);
-    margin-bottom: 10px;
-  }
-
-  .countdown-sub {
+  .countdown-label {
     font-family: 'Cinzel', serif;
     font-size: 0.7rem;
-    letter-spacing: 0.35em;
-    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.4em;
+    color: var(--gold-light);
     text-transform: uppercase;
-    margin-bottom: 40px;
+    margin-bottom: 14px;
+  }
+
+  .countdown-heading {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: #fff;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .countdown-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 18px auto 26px;
+  }
+
+  .countdown-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    max-width: 520px;
+    margin: 0 auto 44px;
   }
 
   .countdown-grid {
@@ -885,22 +902,17 @@
   </div>
 </section>
 
-<!-- ══════════ TEASER ══════════ -->
-<section class="reveal">
-  <p class="section-label">Долгожданный день</p>
-  <h2>Семь лет ожидания</h2>
-  <div class="divider-line"></div>
-  <p class="body-text">
-    Она ждала этого 7 лет, а вам до торжества осталось ждать совсем немного —
-    наш красивый отсчёт уже начался.
-  </p>
-</section>
 
 
 <!-- ══════════ COUNTDOWN ══════════ -->
 <div class="countdown-wrap reveal">
-  <p class="countdown-title">До нашей свадьбы осталось</p>
-  <p class="countdown-sub">Считаем каждый день</p>
+  <p class="countdown-label">Долгожданный день</p>
+  <h2 class="countdown-heading">Семь лет ожидания</h2>
+  <div class="countdown-divider"></div>
+  <p class="countdown-text">
+    Она ждала этого 7 лет, а вам до торжества осталось ждать совсем немного —
+    наш красивый отсчёт уже начался.
+  </p>
   <div class="countdown-grid">
     <div class="count-item">
       <span class="count-num" id="cd-days">00</span>
