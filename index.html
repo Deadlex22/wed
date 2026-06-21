@@ -128,6 +128,37 @@
     animation: fadeUp 1s 0.85s ease both;
   }
 
+  /* ── COUPLE PHOTO ── */
+  .photo-section {
+    padding: 50px 20px 70px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .photo-frame {
+    position: relative;
+    padding: 18px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(139,26,26,0.14), 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .photo-image {
+    width: 100%;
+    display: block;
+    filter: sepia(0.12) saturate(1.05);
+  }
+
+  .photo-corner {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    z-index: 2;
+  }
+  .photo-corner-tl { top: 6px; left: 6px; }
+  .photo-corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+  .photo-corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+  .photo-corner-br { bottom: 6px; right: 6px; transform: scale(-1); }
+
   /* ── SECTION BASE ── */
   section {
     padding: 80px 20px;
@@ -365,8 +396,10 @@
   .venue-card::after { bottom: 14px; right: 14px; }
 
   .venue-name {
-    font-family: 'Great Vibes', cursive;
-    font-size: 2.5rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
     color: var(--crimson);
     margin-bottom: 8px;
   }
@@ -438,6 +471,99 @@
 
   .rsvp-form input::placeholder { color: #c0a090; font-style: italic; }
 
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .field-hint {
+    display: none;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #8B1A1A;
+    text-align: left;
+    padding-left: 6px;
+    margin-top: 10px;
+  }
+
+  .field-hint.show { display: block; }
+
+  /* validation states */
+  .rsvp-form input.invalid,
+  .rsvp-form select.invalid {
+    border-color: #8B1A1A;
+    background: #FCF0EE;
+  }
+
+  .alcohol-group.invalid .alcohol-label {
+    color: #8B1A1A;
+  }
+
+  .alcohol-group.invalid .alcohol-chip span {
+    border-color: #C98A8A;
+  }
+
+  /* alcohol multi-select chips */
+  .alcohol-group {
+    text-align: left;
+  }
+
+  .alcohol-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: #7a5a50;
+    margin-bottom: 12px;
+  }
+
+  .alcohol-label span {
+    font-size: 0.85rem;
+    color: var(--gold);
+  }
+
+  .alcohol-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .alcohol-chip {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .alcohol-chip input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .alcohol-chip span {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--gold-light);
+    background: #fff;
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    border-radius: 20px;
+    transition: all 0.25s;
+    user-select: none;
+  }
+
+  .alcohol-chip input:checked + span {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+  }
+
+  .alcohol-chip input:disabled + span {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
   .btn-rsvp {
     padding: 16px;
     background: var(--crimson);
@@ -460,6 +586,84 @@
     font-size: 2.5rem;
     color: var(--crimson);
     margin-top: 20px;
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    max-width: 640px;
+  }
+
+  .faq-list {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .faq-item {
+    border: 1px solid var(--gold-light);
+    background: #fff;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--dark);
+    text-align: left;
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 22px;
+  }
+
+  .faq-answer p {
+    font-size: 1.02rem;
+    line-height: 1.7;
+    color: #5a3a30;
+    padding-bottom: 18px;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 340px;
+  }
+
+  .faq-closing {
+    margin-top: 4px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.9rem;
+    color: var(--crimson);
+  }
+
+  .faq-heart {
+    color: var(--scarlet);
   }
 
   /* ── FOOTER ── */
@@ -655,21 +859,44 @@
     </svg>
 
     <p class="hero-date">25 · СЕНТЯБРЯ · 2026</p>
-    <p class="hero-subtitle">Нижний Новгород · Ресторан «На кухне у тёщи»</p>
+    <p class="hero-subtitle">Нижний Новгород · Ресторан «DAILY Cafe»</p>
   </div>
 </div>
 
-<!-- ══════════ LOVE STORY ══════════ -->
+<!-- ══════════ COUPLE PHOTO ══════════ -->
+<section class="photo-section reveal">
+  <div class="photo-frame">
+    <svg class="photo-corner photo-corner-tl" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 30 Q2 2 30 2" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="2" cy="2" r="3" fill="#C9A84C"/>
+    </svg>
+    <svg class="photo-corner photo-corner-tr" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M58 30 Q58 2 30 2" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="58" cy="2" r="3" fill="#C9A84C"/>
+    </svg>
+    <svg class="photo-corner photo-corner-bl" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 30 Q2 58 30 58" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="2" cy="58" r="3" fill="#C9A84C"/>
+    </svg>
+    <svg class="photo-corner photo-corner-br" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <path d="M58 30 Q58 58 30 58" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+      <circle cx="58" cy="58" r="3" fill="#C9A84C"/>
+    </svg>
+    <img src="couple-photo.jpg" alt="Алексей и Вероника" class="photo-image">
+  </div>
+</section>
+
+<!-- ══════════ TEASER ══════════ -->
 <section class="reveal">
-  <p class="section-label">Наша история</p>
-  <h2>Как всё началось</h2>
+  <p class="section-label">Долгожданный день</p>
+  <h2>Семь лет ожидания</h2>
   <div class="divider-line"></div>
   <p class="body-text">
-    Мы встретились случайно — в тот вечер, когда ни один из нас не планировал менять свою жизнь навсегда.
-    Но судьба решила иначе. С тех пор каждый день мы открываем друг в друге что-то новое, удивительное и родное.
-    Сегодня мы хотим разделить наше счастье с самыми близкими.
+    Она ждала этого 7 лет, а вам до торжества осталось ждать совсем немного —
+    наш красивый отсчёт уже начался.
   </p>
 </section>
+
 
 <!-- ══════════ COUNTDOWN ══════════ -->
 <div class="countdown-wrap reveal">
@@ -708,35 +935,9 @@
     <div class="timeline-items">
       <div class="timeline-item">
         <div class="tl-left">
-          <div class="tl-time">14:00</div>
-          <div class="tl-event">Сбор гостей</div>
-          <div class="tl-place">Фойе ресторана «На кухне у тёщи»</div>
-        </div>
-        <div class="tl-center">
-          <div class="tl-dot"></div>
-          <div class="tl-line"></div>
-        </div>
-        <div class="tl-right empty"></div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-left empty"></div>
-        <div class="tl-center">
-          <div class="tl-dot"></div>
-          <div class="tl-line"></div>
-        </div>
-        <div class="tl-right">
-          <div class="tl-time">15:00</div>
-          <div class="tl-event">Церемония</div>
-          <div class="tl-place">Нижегородский кремль</div>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="tl-left">
           <div class="tl-time">17:00</div>
-          <div class="tl-event">Фуршет</div>
-          <div class="tl-place">Терраса ресторана</div>
+          <div class="tl-event">Сбор гостей</div>
+          <div class="tl-place">Фойе ресторана «DAILY Cafe»</div>
         </div>
         <div class="tl-center">
           <div class="tl-dot"></div>
@@ -752,17 +953,17 @@
           <div class="tl-line"></div>
         </div>
         <div class="tl-right">
-          <div class="tl-time">18:30</div>
+          <div class="tl-time">17:30</div>
           <div class="tl-event">Банкет</div>
-          <div class="tl-place">Главный зал</div>
+          <div class="tl-place">Очень красивый банкетный зал</div>
         </div>
       </div>
 
       <div class="timeline-item">
         <div class="tl-left">
           <div class="tl-time">23:00</div>
-          <div class="tl-event">Танцы до утра</div>
-          <div class="tl-place">Танцпол</div>
+          <div class="tl-event">Завершение банкета</div>
+          <div class="tl-place">DAILY Cafe</div>
         </div>
         <div class="tl-center">
           <div class="tl-dot"></div>
@@ -779,13 +980,13 @@
   <h2>Где нас найти</h2>
   <div class="divider-line"></div>
   <div class="venue-card">
-    <div class="venue-name">На кухне у тёщи</div>
+    <div class="venue-name">DAILY Cafe</div>
     <div class="venue-addr">
       Нижний Новгород<br>
-      Ресторан «На кухне у тёщи»<br>
+      Ресторан «DAILY Cafe»<br>
       Парковка — бесплатно
     </div>
-    <a class="btn-map" href="https://maps.google.com" target="_blank">Открыть на карте</a>
+    <a class="btn-map" href="https://yandex.ru/maps/-/CTEZQQZO" target="_blank">Открыть на карте</a>
   </div>
 </section>
 
@@ -796,22 +997,113 @@
     <h2>Вы придёте?</h2>
     <div class="divider-line"></div>
     <p class="body-text" style="font-size:1rem;">
-      Пожалуйста, подтвердите своё присутствие до <strong>1 сентября 2026</strong>
+      Пожалуйста, подтвердите своё присутствие до <strong>10 августа 2026</strong>
     </p>
-    <div class="rsvp-form">
-      <input type="text" placeholder="Ваше имя" id="rsvp-name">
-      <select id="rsvp-attend">
-        <option value="" disabled selected>Вы придёте?</option>
-        <option value="yes">Да, с удовольствием!</option>
-        <option value="plus1">Да, с партнёром</option>
-        <option value="no">К сожалению, не смогу</option>
-      </select>
-      <input type="text" placeholder="Пожелания молодожёнам (необязательно)" id="rsvp-wish">
-      <button class="btn-rsvp" onclick="submitRSVP()">Подтвердить</button>
-    </div>
+    <form class="rsvp-form" id="rsvp-form" onsubmit="return false;">
+      <div class="field-wrap">
+        <input type="text" placeholder="Ваше имя" id="rsvp-name" name="name">
+        <small class="field-hint" id="hint-name">Пожалуйста, укажите ваше имя</small>
+      </div>
+
+      <div class="field-wrap">
+        <select id="rsvp-attend" name="attendance">
+          <option value="" disabled selected>Вы придёте?</option>
+          <option value="Да, с удовольствием!">Да, с удовольствием!</option>
+          <option value="Да, с партнёром">Да, с партнёром</option>
+          <option value="К сожалению, не смогу">К сожалению, не смогу</option>
+        </select>
+        <small class="field-hint" id="hint-attend">Пожалуйста, выберите ответ</small>
+      </div>
+
+      <div class="field-wrap" id="partner-wrap" style="display:none;">
+        <input type="text" placeholder="Имя партнёра" id="rsvp-partner" name="partner_name">
+        <small class="field-hint" id="hint-partner">Пожалуйста, укажите имя партнёра</small>
+      </div>
+
+      <div class="alcohol-group" id="alcohol-group">
+        <p class="alcohol-label">Предпочтение по алкоголю <span>(не более 2)</span></p>
+        <div class="alcohol-options">
+          <label class="alcohol-chip">
+            <input type="checkbox" name="alcohol" value="Водка" class="alcohol-check">
+            <span>Водка</span>
+          </label>
+          <label class="alcohol-chip">
+            <input type="checkbox" name="alcohol" value="Коньяк" class="alcohol-check">
+            <span>Коньяк</span>
+          </label>
+          <label class="alcohol-chip">
+            <input type="checkbox" name="alcohol" value="Виски" class="alcohol-check">
+            <span>Виски</span>
+          </label>
+          <label class="alcohol-chip">
+            <input type="checkbox" name="alcohol" value="Вино игристое" class="alcohol-check">
+            <span>Вино игристое</span>
+          </label>
+          <label class="alcohol-chip">
+            <input type="checkbox" name="alcohol" value="Вино белое" class="alcohol-check">
+            <span>Вино белое</span>
+          </label>
+          <label class="alcohol-chip">
+            <input type="checkbox" name="alcohol" value="Вино красное" class="alcohol-check">
+            <span>Вино красное</span>
+          </label>
+          <label class="alcohol-chip">
+            <input type="checkbox" name="alcohol" value="Не предпочитаю алкоголь" class="alcohol-check">
+            <span>Не предпочитаю алкоголь</span>
+          </label>
+        </div>
+        <small class="field-hint" id="hint-alcohol">Пожалуйста, выберите хотя бы один вариант</small>
+      </div>
+
+      <button type="button" class="btn-rsvp" id="rsvp-btn" onclick="submitRSVP()">Подтвердить</button>
+    </form>
+    <div class="rsvp-error" id="rsvp-error" style="display:none; color:#8B1A1A; font-size:0.95rem; margin-top:14px;"></div>
     <div class="rsvp-success" id="rsvp-success">Спасибо! Ждём вас с нетерпением ♡</div>
   </div>
 </div>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="reveal faq-section">
+  <p class="section-label">Важные детали</p>
+  <h2>Частые вопросы</h2>
+  <div class="divider-line"></div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Со скольки лет можно посещать мероприятие?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Только с 18 лет, пожалуйста.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>А дресс-код будет?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Не будет, просто приходите красивыми.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span>Что касается подарков</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>
+          Мы будем рады вашему присутствию и вниманию, но просим вас не дарить цветы (если вы планировали),
+          часы, золото, столовое серебро, хрусталь, бельё (нижнее и постельное).
+        </p>
+        <p class="faq-closing">Ждём вас <span class="faq-heart">&lt;3</span></p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ══════════ FOOTER ══════════ -->
 <footer>
@@ -829,7 +1121,7 @@
 
 <script>
   // ── Countdown ──
-  const weddingDate = new Date('2026-09-25T15:00:00');
+  const weddingDate = new Date('2026-09-25T15:30:00');
 
   function updateCountdown() {
     const now = new Date();
@@ -862,16 +1154,138 @@
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // ── RSVP ──
-  function submitRSVP() {
-    const name = document.getElementById('rsvp-name').value.trim();
-    const attend = document.getElementById('rsvp-attend').value;
-    if (!name || !attend) {
-      alert('Пожалуйста, заполните имя и выберите ответ');
+  // ── Alcohol multi-select: max 2 ──
+  const alcoholChecks = document.querySelectorAll('.alcohol-check');
+  alcoholChecks.forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checkedCount = document.querySelectorAll('.alcohol-check:checked').length;
+      alcoholChecks.forEach(other => {
+        if (!other.checked) {
+          other.disabled = checkedCount >= 2;
+        }
+      });
+    });
+  });
+
+  // ── RSVP → Formspree ──
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xqevzwdl';
+
+  const nameField = document.getElementById('rsvp-name');
+  const attendField = document.getElementById('rsvp-attend');
+  const alcoholGroup = document.getElementById('alcohol-group');
+  const partnerWrap = document.getElementById('partner-wrap');
+  const partnerField = document.getElementById('rsvp-partner');
+
+  const hintName = document.getElementById('hint-name');
+  const hintAttend = document.getElementById('hint-attend');
+  const hintPartner = document.getElementById('hint-partner');
+  const hintAlcohol = document.getElementById('hint-alcohol');
+
+  function clearFieldError(field, hint) {
+    field.classList.remove('invalid');
+    hint.classList.remove('show');
+  }
+
+  function setFieldError(field, hint) {
+    field.classList.add('invalid');
+    hint.classList.add('show');
+  }
+
+  // show/hide partner name field depending on attendance choice
+  attendField.addEventListener('change', () => {
+    clearFieldError(attendField, hintAttend);
+    if (attendField.value === 'Да, с партнёром') {
+      partnerWrap.style.display = 'flex';
+    } else {
+      partnerWrap.style.display = 'none';
+      partnerField.value = '';
+      clearFieldError(partnerField, hintPartner);
+    }
+  });
+
+  // clear invalid state as soon as the person fixes a field
+  nameField.addEventListener('input', () => clearFieldError(nameField, hintName));
+  partnerField.addEventListener('input', () => clearFieldError(partnerField, hintPartner));
+  alcoholChecks.forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (document.querySelectorAll('.alcohol-check:checked').length > 0) {
+        clearFieldError(alcoholGroup, hintAlcohol);
+      }
+    });
+  });
+
+  async function submitRSVP() {
+    const name = nameField.value.trim();
+    const attend = attendField.value;
+    const partnerName = partnerField.value.trim();
+    const alcoholChecked = Array.from(document.querySelectorAll('.alcohol-check:checked')).map(c => c.value);
+    const btn = document.getElementById('rsvp-btn');
+    const errBox = document.getElementById('rsvp-error');
+
+    // reset previous invalid states
+    clearFieldError(nameField, hintName);
+    clearFieldError(attendField, hintAttend);
+    clearFieldError(partnerField, hintPartner);
+    clearFieldError(alcoholGroup, hintAlcohol);
+    errBox.style.display = 'none';
+
+    const isComing = attend && attend !== 'К сожалению, не смогу';
+    const needsPartnerName = attend === 'Да, с партнёром';
+    let hasErrors = false;
+
+    if (!name) {
+      setFieldError(nameField, hintName);
+      hasErrors = true;
+    }
+    if (!attend) {
+      setFieldError(attendField, hintAttend);
+      hasErrors = true;
+    }
+    if (needsPartnerName && !partnerName) {
+      setFieldError(partnerField, hintPartner);
+      hasErrors = true;
+    }
+    if (isComing && alcoholChecked.length === 0) {
+      setFieldError(alcoholGroup, hintAlcohol);
+      hasErrors = true;
+    }
+
+    if (hasErrors) {
+      const firstInvalid = document.querySelector('.invalid');
+      if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    document.querySelector('.rsvp-form').style.display = 'none';
-    document.getElementById('rsvp-success').style.display = 'block';
+
+    btn.disabled = true;
+    btn.textContent = 'Отправляем…';
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(document.getElementById('rsvp-form'))
+      });
+
+      if (response.ok) {
+        document.getElementById('rsvp-form').style.display = 'none';
+        document.getElementById('rsvp-success').style.display = 'block';
+      } else {
+        throw new Error('Formspree error');
+      }
+    } catch (err) {
+      errBox.textContent = 'Не удалось отправить. Попробуйте ещё раз чуть позже.';
+      errBox.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Подтвердить';
+    }
+  }
+
+  // ── FAQ accordion ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
   }
 
   // ── Falling petals ──
