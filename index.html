@@ -130,34 +130,46 @@
 
   /* ── COUPLE PHOTO ── */
   .photo-section {
-    padding: 50px 20px 70px;
-    max-width: 760px;
-    margin: 0 auto;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
   }
 
   .photo-frame {
     position: relative;
-    padding: 18px;
-    background: #fff;
-    box-shadow: 0 18px 50px rgba(139,26,26,0.14), 0 2px 10px rgba(0,0,0,0.06);
+    width: 100%;
+    height: clamp(340px, 52vw, 580px);
+    overflow: hidden;
   }
 
   .photo-image {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
     display: block;
-    filter: sepia(0.12) saturate(1.05);
   }
 
-  .photo-corner {
+  .photo-overlay {
     position: absolute;
-    width: 36px;
-    height: 36px;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(139,26,26,0.5) 0%, rgba(139,26,26,0) 22%, rgba(139,26,26,0) 78%, rgba(139,26,26,0.5) 100%),
+      rgba(196,30,58,0.14);
+    pointer-events: none;
+  }
+
+  .photo-edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
     z-index: 2;
   }
-  .photo-corner-tl { top: 6px; left: 6px; }
-  .photo-corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
-  .photo-corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-  .photo-corner-br { bottom: 6px; right: 6px; transform: scale(-1); }
+  .photo-edge-top { top: 0; }
+  .photo-edge-bottom { bottom: 0; }
 
   /* ── SECTION BASE ── */
   section {
@@ -866,23 +878,10 @@
 <!-- ══════════ COUPLE PHOTO ══════════ -->
 <section class="photo-section reveal">
   <div class="photo-frame">
-    <svg class="photo-corner photo-corner-tl" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 30 Q2 2 30 2" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
-      <circle cx="2" cy="2" r="3" fill="#C9A84C"/>
-    </svg>
-    <svg class="photo-corner photo-corner-tr" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-      <path d="M58 30 Q58 2 30 2" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
-      <circle cx="58" cy="2" r="3" fill="#C9A84C"/>
-    </svg>
-    <svg class="photo-corner photo-corner-bl" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 30 Q2 58 30 58" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
-      <circle cx="2" cy="58" r="3" fill="#C9A84C"/>
-    </svg>
-    <svg class="photo-corner photo-corner-br" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-      <path d="M58 30 Q58 58 30 58" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
-      <circle cx="58" cy="58" r="3" fill="#C9A84C"/>
-    </svg>
     <img src="couple-photo.jpg" alt="Алексей и Вероника" class="photo-image">
+    <div class="photo-overlay"></div>
+    <div class="photo-edge photo-edge-top"></div>
+    <div class="photo-edge photo-edge-bottom"></div>
   </div>
 </section>
 
